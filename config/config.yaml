@@ -1,0 +1,87 @@
+# =============================================================================
+# Configuration file for FOXA1 Splicing in Prostate Cancer replication
+# Del Giudice et al., Cell Reports 2022
+# DOI: https://doi.org/10.1016/j.celrep.2022.111404
+# =============================================================================
+
+# --- Paths ---
+paths:
+  raw_data:       "data/raw"
+  processed_data: "data/processed"
+  results:        "results"
+  figures:        "results/figures"
+
+# --- GEO Accessions ---
+geo:
+  vcap_pc3_rnaseq: "GSE193127"          # PC3 and VCaP RNA-seq (FOXA1 KD, this paper)
+
+# --- cBioPortal study IDs ---
+cbioportal:
+  mcrpc_su2c: "prad_su2c_2015"          # Robinson et al. 2015 (SU2C)
+  nepc:       "prad_su2c_2019"          # Beltran et al. 2016 (NEPC)
+
+# --- Mendeley Data ---
+mendeley:
+  doi: "10.17632/gtyfsryffj.1"
+  # Contains: differential splicing results, scripts, western blot images
+
+# --- TCGA ---
+tcga:
+  project: "TCGA-PRAD"
+  data_type: "Gene Expression Quantification"
+  # Level 3 data from: https://tcga-data.nci.nih.gov/tcga/dataAccessMatrix.htm
+
+# --- GDC portals ---
+gdc:
+  atac_seq_url: "https://gdc.cancer.gov/about-data/publications/ATACseq-AWG"
+  splicing_url: "https://gdc.cancer.gov/about-data/publications/PanCanAtlas-Splicing-2018"
+
+# --- ChIA-PET (RNA Pol II, Ramanand et al. 2020) ---
+chiapet:
+  url: "https://www.jci.org/articles/view/134260/sd/2"
+
+# --- Reference genome ---
+genome:
+  assembly: "hg19"
+  gencode_version: "GRCh37.v28"
+  gencode_gtf_url: "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_28/GRCh37_mapping/gencode.v28lift37.annotation.gtf.gz"
+
+# --- Analysis parameters ---
+params:
+  # Transcription factor high expression threshold (>=75th percentile)
+  tf_high_expr_pct: 75
+  # Splicing-related genes: 148 genes (128 KEGG spliceosome + 66 RBPs, intersection)
+  n_srg: 148
+  # Mixed isoform PSI threshold
+  psi_mixed_low:  0.15
+  psi_mixed_high: 0.85
+  # Dominant isoform PSI thresholds
+  psi_dominant_low:  0.0
+  psi_dominant_high: 1.0
+  # FOXA1-regulated exon: |dPSI| significant by bootstrap
+  bootstrap_iterations: 1000
+  monte_carlo_iterations: 10000
+  fdr_threshold: 0.1
+  # Survival analysis PSI cutoff (FLNA ex.30)
+  flna_psi_cutoff: 0.26
+  # ChIP-seq peak p-value cutoff
+  chipseq_pval: 1e-5
+  # Promoter definition (bp upstream/downstream of TSS)
+  promoter_upstream: 2000
+  promoter_downstream: 2000
+  # Max distance for enhancer-gene association (Mbp)
+  enhancer_gene_max_dist: 1000000
+
+# --- Cell lines ---
+cell_lines:
+  - VCaP    # AR-dependent (AR+), FOXA1 siRNA experiments
+  - PC3     # AR-independent (AR-)
+  - LNCaP
+  - DU145
+
+# --- Transcription factors analyzed ---
+transcription_factors:
+  - FOXA1
+  - AR
+  - ERG
+  - MYC

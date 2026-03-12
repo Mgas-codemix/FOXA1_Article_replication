@@ -1,0 +1,65 @@
+name: foxa1_splicing
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  # Python
+  - python=3.10
+  - pip
+
+  # Alignment & quantification
+  - star=2.7.3a
+  - subread=2.0.0          # featureCounts
+  - samtools=1.17
+  - bedtools=2.29.2
+  - ucsc-liftover           # genome coordinate liftover
+
+  # Alternative splicing
+  # Whippet v0.11 (Julia-based, install separately — see workflow/00_download_data.sh)
+
+  # ChIP-seq / ATAC-seq
+  - macs2
+  - deeptools
+
+  # Python libraries
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - seaborn
+  - pybedtools
+  - pysam
+  - biopython
+  - requests
+  - tqdm
+  - pyyaml
+  - jupyter
+
+  # R (managed via conda for reproducibility)
+  - r-base=4.2
+  - r-essentials
+  - bioconductor-deseq2=1.30
+  - bioconductor-edger=3.32
+  - bioconductor-genomicfeatures=1.38
+  - bioconductor-genomicranges=1.42
+  - bioconductor-clusterprofiler=3.18
+  - bioconductor-biocparallel
+  - r-relaimpo=2.2
+  - r-caret
+  - r-survival=3.2
+  - r-survminer
+  - r-ggplot2
+  - r-ggvenn
+  - r-ggpubr
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-yaml
+  - r-preprocess   # for preProcess in caret
+
+  - pip:
+    - GEOparse      # download GEO datasets
+    - pydeseq2      # optional Python DESeq2 wrapper
+    - lifelines     # survival analysis in Python (for validation)
