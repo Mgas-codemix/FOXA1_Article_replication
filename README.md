@@ -78,6 +78,13 @@ foxa1_splicing_repo/
 
 ## Quick Start
 
+### 0. Clone the repository
+
+```bash
+git clone https://github.com/Mgas-codemix/FOXA1_Article_replication.git
+cd FOXA1_Article_replication
+```
+
 ### 1. Set up the environment
 
 ```bash
